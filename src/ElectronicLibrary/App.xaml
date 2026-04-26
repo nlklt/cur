@@ -1,0 +1,27 @@
+<Application x:Class="ElectronicLibrary.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:ElectronicLibrary.Converters"
+             xmlns:viewModels="clr-namespace:ElectronicLibrary.ViewModels"
+             xmlns:views="clr-namespace:ElectronicLibrary.Views">
+    <Application.Resources>
+        <converters:RoleToVisibilityConverter x:Key="RoleToVisibilityConverter" />
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+        <DataTemplate DataType="{x:Type viewModels:CatalogViewModel}">
+            <views:CatalogView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:LoginViewModel}">
+            <views:LoginView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:RegisterViewModel}">
+            <views:RegisterView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:BookDetailsViewModel}">
+            <views:BookDetailsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:ReaderViewModel}">
+            <views:ReaderView />
+        </DataTemplate>
+    </Application.Resources>
+</Application>

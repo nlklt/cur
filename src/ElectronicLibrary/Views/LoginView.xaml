@@ -1,0 +1,17 @@
+<UserControl x:Class="ElectronicLibrary.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Border Background="White" CornerRadius="12" Padding="28" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center" BorderBrush="#E5E7EB" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="Вход" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,18" />
+                <TextBlock Text="Логин" FontWeight="SemiBold" Margin="0,0,0,6" />
+                <TextBox Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}" Padding="8" Margin="0,0,0,12" />
+                <TextBlock Text="Пароль" FontWeight="SemiBold" Margin="0,0,0,6" />
+                <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Padding="8" Margin="0,0,0,18" />
+                <Button Content="Войти" Command="{Binding SubmitCommand}" Padding="12" />
+                <TextBlock Text="{Binding Message}" Foreground="#B91C1C" TextWrapping="Wrap" Margin="0,12,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

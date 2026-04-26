@@ -1,0 +1,76 @@
+<UserControl x:Class="ElectronicLibrary.Views.BookDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <Button Content="← К каталогу" Command="{Binding BackToCatalogCommand}" Padding="12,8" Margin="0,0,14,0" />
+            <TextBlock Text="Детальная информация" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="22" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,0,18,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Title}" FontSize="30" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Author, StringFormat=Автор: {0}}" Foreground="#4B5563" Margin="0,8,0,0" />
+                        <TextBlock Text="{Binding GenresText, StringFormat=Жанры: {0}}" Foreground="#4B5563" Margin="0,4,0,0" />
+                        <WrapPanel Margin="0,12,0,0">
+                            <TextBlock Text="{Binding StatusText, StringFormat=Статус: {0}}" Foreground="#6B7280" Margin="0,0,18,0" />
+                            <TextBlock Text="{Binding RatingText, StringFormat=Оценка: {0}}" Foreground="#6B7280" Margin="0,0,18,0" />
+                            <TextBlock Text="{Binding ReviewCountText}" Foreground="#6B7280" />
+                        </WrapPanel>
+                        <TextBlock Text="Описание" FontSize="18" FontWeight="SemiBold" Margin="0,24,0,8" />
+                        <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="#374151" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                            <Button Content="Добавить в мои книги" Command="{Binding AddToMyBooksCommand}" Padding="12,8" Margin="0,0,10,0" />
+                            <Button Content="Читать" Command="{Binding StartReadingCommand}" Padding="12,8" />
+                        </StackPanel>
+
+                        <TextBlock Text="Главы" FontSize="18" FontWeight="SemiBold" Margin="0,28,0,10" />
+                        <ItemsControl ItemsSource="{Binding Chapters}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F9FAFB" CornerRadius="8" Padding="10" Margin="0,0,0,8">
+                                        <TextBlock Text="{Binding DisplayTitle}" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="White" CornerRadius="12" Padding="18" BorderBrush="#E5E7EB" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Отзывы" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12" />
+                        <ItemsControl ItemsSource="{Binding Reviews}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F9FAFB" CornerRadius="8" Padding="10" Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding UserLogin}" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="#374151" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="2" Text="{Binding Message}" Foreground="#4B5563" Margin="0,12,0,0" />
+    </Grid>
+</UserControl>
